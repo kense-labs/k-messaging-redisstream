@@ -1,0 +1,8 @@
+{
+  "scope": "RESP2 XREADGROUP COUNT 1，读取单流单消息的 ID 和一对字段。仅回环模拟，没有自动重连、ACK 和多消息。",
+  "domain": "单流消息字段长度和预算 0 到 7。",
+  "mutant": [
+    "    let n, ok = parse_int(size); if !ok || n < 0 || n > limit || data.len - 2 < n || data[n..n + 2] != \"\\r\\n\" { return -1; }",
+    "    let n, ok = parse_int(size); if !ok || n < 0 || n >= limit || data.len - 2 < n || data[n..n + 2] != \"\\r\\n\" { return -1; }"
+  ]
+}
